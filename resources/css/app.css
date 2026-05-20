@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* hover polish: pointer cursor + small hover effect on buttons and links. */
+@layer base {
+    button,
+    [role="button"],
+    a,
+    select,
+    summary,
+    label[for],
+    input[type="submit"],
+    input[type="button"],
+    input[type="reset"],
+    input[type="checkbox"],
+    input[type="radio"],
+    input[type="file"] {
+        cursor: pointer;
+    }
+
+    /* slow hover effects so the page does not feel jumpy */
+    button,
+    [role="button"],
+    input[type="submit"],
+    input[type="button"],
+    input[type="reset"] {
+        transition: filter 150ms ease, transform 150ms ease, background-color 150ms ease;
+    }
+
+    button:hover,
+    [role="button"]:hover,
+    input[type="submit"]:hover,
+    input[type="button"]:hover,
+    input[type="reset"]:hover {
+        filter: brightness(1.05);
+    }
+
+    button:active,
+    [role="button"]:active,
+    input[type="submit"]:active,
+    input[type="button"]:active,
+    input[type="reset"]:active {
+        transform: translateY(1px);
+    }
+
+    /* underline links on hover, unless they opt out with .no-underline */
+    a {
+        transition: color 150ms ease, opacity 150ms ease;
+    }
+
+    a:hover:not(.no-underline) {
+        text-decoration-line: underline;
+    }
+
+    /* disabled state should not look clickable */
+    button:disabled,
+    [role="button"][aria-disabled="true"],
+    input:disabled {
+        cursor: not-allowed;
+        filter: none;
+        opacity: 0.6;
+    }
+}
