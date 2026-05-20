@@ -1,0 +1,407 @@
+name: Rooms
+description: ''
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/rooms
+    metadata:
+      custom: []
+      groupName: Rooms
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Create a room.'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      hotel_id:
+        custom: []
+        name: hotel_id
+        description: 'Owning hotel id.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      name:
+        custom: []
+        name: name
+        description: 'Room name.'
+        required: true
+        example: 'King Room'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      price_per_night:
+        custom: []
+        name: price_per_night
+        description: 'Price per night.'
+        required: true
+        example: '199.99'
+        type: numeric
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      max_occupancy:
+        custom: []
+        name: max_occupancy
+        description: 'Max guests (1-20).'
+        required: true
+        example: 2
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      available_rooms:
+        custom: []
+        name: available_rooms
+        description: 'How many of this room are currently available.'
+        required: true
+        example: 5
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      hotel_id: 1
+      name: 'King Room'
+      price_per_night: '199.99'
+      max_occupancy: 2
+      available_rooms: 5
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 201
+        content: '{"data": {"id": 1, "hotel_id": 1, "name": "King Room", "price_per_night": 199.99, "max_occupancy": 2, "available_rooms": 5}}'
+        headers: []
+        description: ''
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PUT
+    uri: 'api/rooms/{room_id}'
+    metadata:
+      custom: []
+      groupName: Rooms
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Update a room.'
+      description: 'Any subset of fields may be sent.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      room_id:
+        custom: []
+        name: room_id
+        description: 'The ID of the room.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      room:
+        custom: []
+        name: room
+        description: 'The room id.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      room_id: 1
+      room: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      hotel_id:
+        custom: []
+        name: hotel_id
+        description: 'Owning hotel id.'
+        required: false
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      name:
+        custom: []
+        name: name
+        description: 'Room name.'
+        required: false
+        example: 'King Room (renamed)'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      price_per_night:
+        custom: []
+        name: price_per_night
+        description: 'Price per night.'
+        required: false
+        example: '219.50'
+        type: numeric
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      max_occupancy:
+        custom: []
+        name: max_occupancy
+        description: 'Max guests (1-20).'
+        required: false
+        example: 3
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      available_rooms:
+        custom: []
+        name: available_rooms
+        description: 'How many of this room are currently available.'
+        required: false
+        example: 4
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      hotel_id: 1
+      name: 'King Room (renamed)'
+      price_per_night: '219.50'
+      max_occupancy: 3
+      available_rooms: 4
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PATCH
+    uri: 'api/rooms/{room_id}'
+    metadata:
+      custom: []
+      groupName: Rooms
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Update a room.'
+      description: 'Any subset of fields may be sent.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      room_id:
+        custom: []
+        name: room_id
+        description: 'The ID of the room.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      room:
+        custom: []
+        name: room
+        description: 'The room id.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      room_id: 1
+      room: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      hotel_id:
+        custom: []
+        name: hotel_id
+        description: 'Owning hotel id.'
+        required: false
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      name:
+        custom: []
+        name: name
+        description: 'Room name.'
+        required: false
+        example: 'King Room (renamed)'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      price_per_night:
+        custom: []
+        name: price_per_night
+        description: 'Price per night.'
+        required: false
+        example: '219.50'
+        type: numeric
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      max_occupancy:
+        custom: []
+        name: max_occupancy
+        description: 'Max guests (1-20).'
+        required: false
+        example: 3
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      available_rooms:
+        custom: []
+        name: available_rooms
+        description: 'How many of this room are currently available.'
+        required: false
+        example: 4
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      hotel_id: 1
+      name: 'King Room (renamed)'
+      price_per_night: '219.50'
+      max_occupancy: 3
+      available_rooms: 4
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/rooms/{room_id}'
+    metadata:
+      custom: []
+      groupName: Rooms
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Delete a room.'
+      description: 'Soft-deletes the room.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      room_id:
+        custom: []
+        name: room_id
+        description: 'The ID of the room.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      room:
+        custom: []
+        name: room
+        description: 'The room id.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      room_id: 1
+      room: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 204
+        content: '{}'
+        headers: []
+        description: ''
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null

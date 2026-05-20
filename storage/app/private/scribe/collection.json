@@ -1,0 +1,605 @@
+{
+    "variable": [
+        {
+            "id": "baseUrl",
+            "key": "baseUrl",
+            "type": "string",
+            "name": "string",
+            "value": "http:\/\/localhost:8080"
+        }
+    ],
+    "info": {
+        "name": "Booking System API Documentation",
+        "_postman_id": "5ba416ea-909e-436b-94b5-e34ec9c9721d",
+        "description": "JSON API for the Booking System: a small Hotel Inventory & Search service. Login to get a Sanctum bearer token, then call the protected endpoints.",
+        "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
+    },
+    "item": [
+        {
+            "name": "Authentication",
+            "description": "",
+            "item": [
+                {
+                    "name": "Login.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/login",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/login"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"email\":\"demo@example.com\",\"password\":\"password\",\"device_name\":\"postman\"}"
+                        },
+                        "description": "Exchange email + password for a Sanctum bearer token.",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"user\": {\"id\": 1, \"name\": \"Demo User\", \"email\": \"demo@example.com\"},\n  \"token\": \"1|abcdef123456...\",\n  \"token_type\": \"Bearer\"\n}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 401,
+                            "body": "{\"message\": \"Invalid email or password.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Logout.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/logout",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/logout"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Revoke the current bearer token."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 204,
+                            "body": "{}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Hotels",
+            "description": "",
+            "item": [
+                {
+                    "name": "List hotels.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/hotels",
+                            "query": [
+                                {
+                                    "key": "city",
+                                    "value": "Paris",
+                                    "description": "Filter by city.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "rating",
+                                    "value": "5",
+                                    "description": "Filter by exact star rating (1-5).",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "per_page",
+                                    "value": "10",
+                                    "description": "Items per page (max 50).",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "Page number.",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/hotels?city=Paris&rating=5&per_page=10&page=1"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"city\":\"b\",\"rating\":2,\"per_page\":7,\"page\":66}"
+                        },
+                        "description": "Paginated list with optional filters.",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "x-ratelimit-limit",
+                                    "value": "60"
+                                },
+                                {
+                                    "key": "x-ratelimit-remaining",
+                                    "value": "59"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"data\":[],\"links\":{\"first\":\"http:\\\/\\\/localhost:8080\\\/api\\\/hotels?city=Paris&rating=5&per_page=10&page=1\",\"last\":\"http:\\\/\\\/localhost:8080\\\/api\\\/hotels?city=Paris&rating=5&per_page=10&page=1\",\"prev\":\"http:\\\/\\\/localhost:8080\\\/api\\\/hotels?city=Paris&rating=5&per_page=10&page=65\",\"next\":null},\"meta\":{\"current_page\":66,\"from\":null,\"last_page\":1,\"links\":[{\"url\":\"http:\\\/\\\/localhost:8080\\\/api\\\/hotels?city=Paris&rating=5&per_page=10&page=65\",\"label\":\"&laquo; Previous\",\"page\":65,\"active\":false},{\"url\":\"http:\\\/\\\/localhost:8080\\\/api\\\/hotels?city=Paris&rating=5&per_page=10&page=1\",\"label\":\"1\",\"page\":1,\"active\":false},{\"url\":null,\"label\":\"Next &raquo;\",\"page\":null,\"active\":false}],\"path\":\"http:\\\/\\\/localhost:8080\\\/api\\\/hotels\",\"per_page\":7,\"to\":null,\"total\":0}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Create a hotel.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/hotels",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/hotels"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"Eiffel View Hotel\",\"city\":\"Paris\",\"country\":\"France\",\"rating\":5}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\"data\": {\"id\": 1, \"name\": \"Eiffel View Hotel\", \"city\": \"Paris\", \"country\": \"France\", \"rating\": 5}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Update a hotel.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/hotels\/:hotel_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/hotels\/:hotel_id",
+                            "variable": [
+                                {
+                                    "id": "hotel_id",
+                                    "key": "hotel_id",
+                                    "value": "1",
+                                    "description": "The ID of the hotel."
+                                },
+                                {
+                                    "id": "hotel",
+                                    "key": "hotel",
+                                    "value": "1",
+                                    "description": "The hotel id."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"Eiffel View Hotel (renamed)\",\"city\":\"Paris\",\"country\":\"France\",\"rating\":5}"
+                        },
+                        "description": "Any subset of fields may be sent."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update a hotel.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/hotels\/:hotel_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/hotels\/:hotel_id",
+                            "variable": [
+                                {
+                                    "id": "hotel_id",
+                                    "key": "hotel_id",
+                                    "value": "1",
+                                    "description": "The ID of the hotel."
+                                },
+                                {
+                                    "id": "hotel",
+                                    "key": "hotel",
+                                    "value": "1",
+                                    "description": "The hotel id."
+                                }
+                            ]
+                        },
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"Eiffel View Hotel (renamed)\",\"city\":\"Paris\",\"country\":\"France\",\"rating\":5}"
+                        },
+                        "description": "Any subset of fields may be sent."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete a hotel.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/hotels\/:hotel_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/hotels\/:hotel_id",
+                            "variable": [
+                                {
+                                    "id": "hotel_id",
+                                    "key": "hotel_id",
+                                    "value": "1",
+                                    "description": "The ID of the hotel."
+                                },
+                                {
+                                    "id": "hotel",
+                                    "key": "hotel",
+                                    "value": "1",
+                                    "description": "The hotel id."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Soft-deletes the hotel and its rooms."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 204,
+                            "body": "{}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Rooms",
+            "description": "",
+            "item": [
+                {
+                    "name": "Create a room.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/rooms",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/rooms"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"hotel_id\":1,\"name\":\"King Room\",\"price_per_night\":\"199.99\",\"max_occupancy\":2,\"available_rooms\":5}"
+                        },
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{\"data\": {\"id\": 1, \"hotel_id\": 1, \"name\": \"King Room\", \"price_per_night\": 199.99, \"max_occupancy\": 2, \"available_rooms\": 5}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Update a room.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/rooms\/:room_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/rooms\/:room_id",
+                            "variable": [
+                                {
+                                    "id": "room_id",
+                                    "key": "room_id",
+                                    "value": "1",
+                                    "description": "The ID of the room."
+                                },
+                                {
+                                    "id": "room",
+                                    "key": "room",
+                                    "value": "1",
+                                    "description": "The room id."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"hotel_id\":1,\"name\":\"King Room (renamed)\",\"price_per_night\":\"219.50\",\"max_occupancy\":3,\"available_rooms\":4}"
+                        },
+                        "description": "Any subset of fields may be sent."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update a room.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/rooms\/:room_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/rooms\/:room_id",
+                            "variable": [
+                                {
+                                    "id": "room_id",
+                                    "key": "room_id",
+                                    "value": "1",
+                                    "description": "The ID of the room."
+                                },
+                                {
+                                    "id": "room",
+                                    "key": "room",
+                                    "value": "1",
+                                    "description": "The room id."
+                                }
+                            ]
+                        },
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"hotel_id\":1,\"name\":\"King Room (renamed)\",\"price_per_night\":\"219.50\",\"max_occupancy\":3,\"available_rooms\":4}"
+                        },
+                        "description": "Any subset of fields may be sent."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete a room.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/rooms\/:room_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/rooms\/:room_id",
+                            "variable": [
+                                {
+                                    "id": "room_id",
+                                    "key": "room_id",
+                                    "value": "1",
+                                    "description": "The ID of the room."
+                                },
+                                {
+                                    "id": "room",
+                                    "key": "room",
+                                    "value": "1",
+                                    "description": "The room id."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Soft-deletes the room."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 204,
+                            "body": "{}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Search",
+            "description": "",
+            "item": [
+                {
+                    "name": "Search availability.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/search",
+                            "query": [
+                                {
+                                    "key": "city",
+                                    "value": "Paris",
+                                    "description": "Target city.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "checkin_date",
+                                    "value": "2026-06-01",
+                                    "description": "date ISO date. Must be today or later.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "checkout_date",
+                                    "value": "2026-06-04",
+                                    "description": "date ISO date. Must be after check-in.",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "guests",
+                                    "value": "2",
+                                    "description": "Guest count (1-20).",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/search?city=Paris&checkin_date=2026-06-01&checkout_date=2026-06-04&guests=2"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"city\":\"b\",\"checkin_date\":\"2052-06-12\",\"checkout_date\":\"2052-06-12\",\"guests\":12}"
+                        },
+                        "description": "Returns hotels in the requested city with rooms that fit the guests and stay window.\nEach room includes the number of nights and the total price for the stay. Results are\ncached in Redis for 5 minutes and flushed on any hotel\/room create, update, or delete.",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\n  \"data\": [{\n    \"id\": 1,\n    \"name\": \"Eiffel View Hotel\",\n    \"city\": \"Paris\",\n    \"country\": \"France\",\n    \"rating\": 5,\n    \"available_rooms\": [{\n      \"id\": 1,\n      \"name\": \"King Room\",\n      \"price_per_night\": 199.99,\n      \"max_occupancy\": 2,\n      \"available_rooms\": 4,\n      \"nights\": 3,\n      \"total_price\": 599.97\n    }]\n  }]\n}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "Authorization",
+                "type": "string"
+            }
+        ]
+    }
+}
